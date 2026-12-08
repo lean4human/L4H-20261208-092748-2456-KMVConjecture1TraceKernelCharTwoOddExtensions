@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bound and parity give degree at least three. The inseparable degree is a power of two dividing the odd degree, so separability follows even over imperfect fields.",
+      "clause": "extension",
+      "conclusion": "The remaining clauses apply to the same supplied extension.",
+      "definitions": "[Algebra K L] supplies the field embedding through algebraMap K L, and finrank gives the degree of this extension.",
+      "dependencies": "Mathlib field extensions, finite dimensionality and characteristic. The upstream proof derives separability in CharTwoOddExtension.lean, lines 53–65.",
+      "hypotheses": "Characteristic two, finite dimensionality, odd degree and strict degree bound.",
+      "nonvacuity": "For instance, the degree-three extension of the field of two elements is in the domain.",
+      "quantifiers": "The proposition ranges over every base field and every supplied extension, with independent universes for K and L.",
+      "scope_and_credit": "Conjecture 1 of Kaygorodov, Martín González and Viruel, arXiv:2610.22248v1 §2.3 p. 27, motivates the characteristic-two family. Its precise quantifier over a supplied extension is in the fixed TrureTuring dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree three the kernel has dimension two. All larger odd degrees are covered.",
+      "clause": "trace-kernel-dimension",
+      "conclusion": "The trace kernel has dimension d−1 and is positive-dimensional.",
+      "definitions": "The kernel of Algebra.trace K L is a K-submodule of L. Using it as a type gives the subtype with inclusion into L.",
+      "dependencies": "Mathlib Algebra.trace and Module.finrank. The fixed upstream dimension argument uses trace nonzero and finite-dimensional linear algebra.",
+      "hypotheses": "Odd degree in characteristic two gives trace of 1 equal to 1.",
+      "nonvacuity": "Trace of 1 equal to 1 makes the trace surjective, so rank-nullity gives codimension one.",
+      "quantifiers": "For each admissible extension, V is fixed by its trace and both dimension assertions hold.",
+      "scope_and_credit": "The trace carrier and dimension formula are specified in the fixed TrureTuring dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite dimensionality permits a basis indexed by Fin (d−1) in the small index universe, with no bound on the type universes of the fields.",
+      "clause": "evolution-product",
+      "conclusion": "The product is an evolution product in the sense of the paper.",
+      "definitions": "V →ₗ[K] V →ₗ[K] V means K-bilinearity. The first conjunction is commutativity and zero mixed products on a basis.",
+      "dependencies": "Mathlib linear maps and bases. The fixed upstream IsEvolutionAlgebra unfolds to the same conjunction.",
+      "hypotheses": "The carrier is the trace kernel, with finrank d−1.",
+      "nonvacuity": "The upstream proof constructs the multiplication by placing the field squares on the diagonal of a finite basis.",
+      "quantifiers": "For every supplied extension, one product and one natural basis witness the existential clause.",
+      "scope_and_credit": "Survey §1.1 p. 3 supplies the natural basis definition. TrureTuring constructs the product on this trace carrier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument includes imperfect base fields: separability of L/K gives K-linear independence of the squares of a K-linearly independent family.",
+      "clause": "perfection",
+      "conclusion": "The multiplication is perfect.",
+      "definitions": "The set consists of all pair products, its K-span is A squared, and top is the whole carrier.",
+      "dependencies": "The fixed upstream square definition is the identical span and the proof uses Mathlib LinearIndependent.map_pow_expChar_pow_of_isSeparable.",
+      "hypotheses": "The evolution product is on a finite-dimensional trace kernel for a separable extension.",
+      "nonvacuity": "The d−1 independent basis squares already span the trace kernel.",
+      "quantifiers": "The span condition uses every pair of elements for the same multiplication.",
+      "scope_and_credit": "Survey §1.1 p. 3 supplies A squared equals A. The proof for every given trace kernel is TrureTuring's.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a=0 this excludes nonzero square-zero elements, and at a=1 it excludes nonzero idempotents. The converse x=0 holds for every scalar.",
+      "clause": "square-laws",
+      "conclusion": "The product has the field square and precisely the zero solution to each scalar-square equation.",
+      "definitions": "The coercion V to L is the subtype inclusion and its right-hand square is computed in L. The second law uses scalar action by K on the kernel.",
+      "dependencies": "Lyubich–Tsukerman, arXiv:1403.4623v1 §3, (3.1)–(3.2), proves the scalar-square property for a quotient construction. The fixed Lean proof derives both laws for the diagonal evolution product.",
+      "hypotheses": "The trace vanishes on x, commutes with squaring, and takes 1 to 1.",
+      "nonvacuity": "If x is nonzero, cancellation in L in x²=a x gives x equal to the image of a, whose trace equals a. Thus x would be zero.",
+      "quantifiers": "The same existentially quantified multiplication satisfies both laws for all x and all a.",
+      "scope_and_credit": "TrureTuring states and proves both laws together. The survey asks the consequence at a=1 in some dimension, and Theorem 18(2) gives a two-dimensional witness over fields with cubic extensions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c92951afc71b931657084de9f3a056838660f685fc35ad3368a04a406496eb35",
+  "repository": "lean4human/L4H-20261208-092748-2456-KMVConjecture1TraceKernelCharTwoOddExtensions",
+  "reviewer_operation": "site-review-ZtG34mal9gS0V4FRMQr6CAlaOm4SeajPQTxMZTAAvhM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The survey poses the general idempotent-free existence conjecture in §2.3 on p. 27, gives the evolution-algebra definitions in §1.1 on p. 3 and proves the cubic extension case in Theorem 18(2) on p. 16. The fixed TrureTuring dossier specifies the characteristic-two condition and universal extension quantifier, the trace kernel with its positive dimension, the perfect evolution product, and both square laws for the same product. The frozen English and Chinese publication text expresses every such clause. The formal target uses the field trace, a curried bilinear multiplication and a basis with zero mixed products, and retains both dimensions and both laws. Lyubich and Tsukerman give the quotient-algebra precedent for the scalar-square law. The fixed TrureTuring proof constructs the diagonal product and checks all clauses, with separability derived from odd degree in characteristic two. The field-classification and dimension-dependence questions in Question 11 have separate quantifiers.",
+  "source_digest": "aeb2bd15e92b91f0fbc62ed27e53ee0137ee243386a1e972e7ae3414ccfc9a52",
+  "target_id": "proposition"
+}
