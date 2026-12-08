@@ -24,6 +24,30 @@
           "value": "给定奇数次扩张后，迹核给出只有零幂等元的完备演化代数的载体与维数。该构造还排除了平方等于自身的某个基域标量倍的所有非零向量。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree one is excluded. Odd degrees begin at three, giving an even positive trace-kernel dimension. The scalar law includes a=0 and a=1. No perfection condition on K is needed.",
+        "correspondence": {
+          "conclusion": "The trace kernel has dimension d−1 greater than zero. One perfect evolution product on it realizes the field-square identity and the scalar-square equivalence for every vector and base-field scalar.",
+          "correspondence": "Both publication languages agree with the frozen target and the exact TrureTuring formulation. Taking a=1 gives the positive-dimensional witness required by Conjecture 1 in characteristic two.",
+          "definitions": "Survey §1.1 p. 3 gives the natural basis, perfection A squared equals A, and idempotent equations. The Lean definitions use a curried bilinear map, basis orthogonality and the span of pair products on the kernel of the field trace.",
+          "hypotheses": "Fields K and L of independent universes, a field extension L/K, characteristic two, and finite odd degree d greater than one. Separability follows from these conditions.",
+          "reviewer": "site-review-ZtG34mal9gS0V4FRMQr6CAlaOm4SeajPQTxMZTAAvhM",
+          "scope": "All finite odd-degree extensions of characteristic two with degree greater than one, including imperfect base fields. Question 11 asks separately for a field classification at each fixed n≥3 and whether the classes vary with n. The construction supplies examples of failure of the universal idempotent property when n=d−1≥3.",
+          "source_statement": "Kaygorodov, Martín González and Viruel, arXiv:2610.22248v1 (15 October 2026), §2.3 Conjecture 1, p. 27. The precise characteristic-two construction is stated in the Problem section of the TrureTuring dossier at 319003fd4fb142c40fd66dcc33ac1295944461b1."
+        },
+        "dependencies": "Survey §1.1 and §2.3 Conjecture 1, §2.1.5 Theorem 18(2), Lyubich–Tsukerman §3.2 (3.1)–(3.2), and the fixed TrureTuring dossier and CharTwoOddExtension declaration. Mathlib supplies trace, finite-dimensional linear algebra and the separable-extension independence result for field squares.",
+        "domains": "A characteristic-two base field, each given finite odd extension of degree greater than one, and its trace-zero K-vector space with the canonical inclusion into L.",
+        "evidence": {
+          "audit_sha256": "53e984587ea340b02313f8f557a3684be636959a0c3c14ed7c2a4ff5a44636f5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c92951afc71b931657084de9f3a056838660f685fc35ad3368a04a406496eb35"
+        },
+        "nonvacuity": "The degree-three extension of F₂ gives an instance with a two-dimensional trace kernel. The proof constructs one product for each allowed extension and derives dimension positivity from d>1.",
+        "preparer": "site-publication-5294b76e9c474073012ffb5e58d5688e843e1eda",
+        "reviewer": "site-review-ZtG34mal9gS0V4FRMQr6CAlaOm4SeajPQTxMZTAAvhM",
+        "source_sha256": "aeb2bd15e92b91f0fbc62ed27e53ee0137ee243386a1e972e7ae3414ccfc9a52",
+        "target_digest": "7e0c5dea22e694f00cb8cbce09e13b4d9bcf3dc885fcea2a1d14832d491a0858"
+      },
       "source": {
         "authors": [
           "Ivan Kaygorodov",
@@ -36,7 +60,7 @@
         "revision": "5294b76e9c474073012ffb5e58d5688e843e1eda",
         "sha256": "aeb2bd15e92b91f0fbc62ed27e53ee0137ee243386a1e972e7ae3414ccfc9a52"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7e0c5dea22e694f00cb8cbce09e13b4d9bcf3dc885fcea2a1d14832d491a0858"
     }
   }
