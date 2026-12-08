@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K$ be a field of characteristic two and let $L/K$ be any finite extension of odd degree $d=[L:K]>1$.",
+      "id": "extension",
+      "lean_fragment": "[CharP K 2]\n    [FiniteDimensional K L],\n    Odd (Module.finrank K L) → 1 < Module.finrank K L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $\\dim_K V=d-1>0$",
+      "id": "trace-kernel-dimension",
+      "lean_fragment": "let V := (Algebra.trace K L).ker\n      Module.finrank K V = Module.finrank K L - 1 ∧ 0 < Module.finrank K V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\mu$ is commutative, there is a natural basis $(e_i)$ of $V$ with $\\mu(e_i,e_j)=0$ for $i\\ne j$",
+      "id": "evolution-product",
+      "lean_fragment": "((∀ x y, μ x y = μ y x) ∧\n    ∃ (ι : Type) (b : Module.Basis ι K V), ∀ i j, i ≠ j → μ (b i) (b j) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{span}_K\\{\\mu(x,y):x,y\\in V\\}=V.",
+      "id": "perfection",
+      "lean_fragment": "Submodule.span K {z | ∃ x y, μ x y = z} = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mu(x,x)=a x\\quad\\Longleftrightarrow\\quad x=0",
+      "id": "square-laws",
+      "lean_fragment": "(∀ x : V, (μ x x : L) = (x : L) ^ 2) ∧\n            ∀ (a : K) (x : V), μ x x = a • x ↔ x = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5294b76e9c474073012ffb5e58d5688e843e1eda",
+  "reading": {
+    "en": {
+      "contribution": "For each such extension of degree d, the trace kernel has dimension d−1 and admits a perfect evolution product. Its square agrees with the field square, and the zero vector is the sole solution to every equation stating that a vector's square equals a specified base-field multiple of itself.",
+      "credit": "Ivan Kaygorodov, Cándido Martín González and Antonio Viruel posed Conjecture 1 and proved its cubic-extension case in Theorem 18(2). Yuri Lyubich and Alexander Tsukerman established the scalar-square property for a quotient algebra. TrureTuring formulated and proved the trace-kernel evolution product and its two square laws at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Conjecture 1 in the survey asks for a perfect evolution algebra with zero as its only idempotent over a field admitting a finite separable extension of odd degree greater than one. A supplied characteristic-two extension gives a specific carrier and dimension through its trace.",
+      "statement": "Let $K$ be a field of characteristic two and let $L/K$ be any finite extension of odd degree $d=[L:K]>1$. Set $V=\\ker(\\operatorname{Tr}_{L/K})$ and write $\\iota\\colon V\\hookrightarrow L$ for the inclusion.\n\nShow that $\\dim_K V=d-1>0$ and that there is a $K$-bilinear product $\\mu\\colon V\\times V\\to V$ making $V$ a perfect evolution algebra. This means $\\mu$ is commutative, there is a natural basis $(e_i)$ of $V$ with $\\mu(e_i,e_j)=0$ for $i\\ne j$, and\n$$\n\\operatorname{span}_K\\{\\mu(x,y):x,y\\in V\\}=V.\n$$\nRequire the same product to satisfy\n$$\n\\iota(\\mu(x,x))=\\iota(x)^2\\qquad\\text{for every }x\\in V\n$$\nand\n$$\n\\mu(x,x)=a x\\quad\\Longleftrightarrow\\quad x=0\n\\qquad\\text{for every }a\\in K\\text{ and }x\\in V.\n$$\nThe square on the right of the first identity is computed in $L$. Taking $a=1$ gives zero as the sole idempotent.",
+      "title": "Trace-kernel evolution algebras for odd-degree extensions in characteristic two (Kaygorodov–Martín González–Viruel Conjecture 1)"
+    },
+    "zh": {
+      "contribution": "对每个次数为 d 的这类扩张，迹核维数为 d−1，并存在完备演化乘法。其平方与扩张域中的平方一致，且对每个基域标量，只有零向量的平方等于该标量乘以自身。",
+      "credit": "Ivan Kaygorodov、Cándido Martín González 与 Antonio Viruel 提出猜想 1，并在定理 18(2) 证明三次扩张情形。Yuri Lyubich 与 Alexander Tsukerman 证明了商代数中的标量平方性质。TrureTuring 在提交 319003fd4fb142c40fd66dcc33ac1295944461b1 中提出并证明了迹核上的完备演化乘法及两条平方律。",
+      "motivation": "综述猜想 1 问，存在有限可分奇数次扩张且次数大于一的域，是否有完备演化代数以零为唯一幂等元。在特征二，给定扩张的迹确定了一个具体载体及维数。",
+      "statement": "设 $K$ 为特征二的域，$L/K$ 为任意有限扩张，其次数 $d=[L:K]>1$ 为奇数。令 $V=\\ker(\\operatorname{Tr}_{L/K})$，记包含映射为 $\\iota\\colon V\\hookrightarrow L$。\n\n证明 $\\dim_K V=d-1>0$，且存在 $K$-双线性乘法 $\\mu\\colon V\\times V\\to V$，使 $V$ 成为完备演化代数。也就是说，$\\mu$ 交换，$V$ 有一组自然基 $(e_i)$，满足 $i\\ne j$ 时 $\\mu(e_i,e_j)=0$，并且\n$$\n\\operatorname{span}_K\\{\\mu(x,y):x,y\\in V\\}=V.\n$$\n要求同一个乘法满足\n$$\n\\iota(\\mu(x,x))=\\iota(x)^2\\qquad\\text{对每个 }x\\in V\n$$\n以及\n$$\n\\mu(x,x)=a x\\quad\\Longleftrightarrow\\quad x=0\n\\qquad\\text{对每个 }a\\in K\\text{ 和 }x\\in V.\n$$\n第一个等式右边的平方在 $L$ 中计算。取 $a=1$ 可知零是唯一的幂等元。",
+      "title": "特征二奇数次扩张迹核上的演化代数（Kaygorodov、Martín González 与 Viruel 猜想 1 的特例）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-092748-2456-KMVConjecture1TraceKernelCharTwoOddExtensions",
+  "review_scope": {
+    "boundary_cases": "Degree one is excluded. Odd degrees begin at three, giving an even positive trace-kernel dimension. The scalar law includes a=0 and a=1. No perfection condition on K is needed.",
+    "correspondence": {
+      "conclusion": "The trace kernel has dimension d−1 greater than zero. One perfect evolution product on it realizes the field-square identity and the scalar-square equivalence for every vector and base-field scalar.",
+      "correspondence": "Both publication languages agree with the frozen target and the exact TrureTuring formulation. Taking a=1 gives the positive-dimensional witness required by Conjecture 1 in characteristic two.",
+      "definitions": "Survey §1.1 p. 3 gives the natural basis, perfection A squared equals A, and idempotent equations. The Lean definitions use a curried bilinear map, basis orthogonality and the span of pair products on the kernel of the field trace.",
+      "hypotheses": "Fields K and L of independent universes, a field extension L/K, characteristic two, and finite odd degree d greater than one. Separability follows from these conditions.",
+      "reviewer": "site-review-ZtG34mal9gS0V4FRMQr6CAlaOm4SeajPQTxMZTAAvhM",
+      "scope": "All finite odd-degree extensions of characteristic two with degree greater than one, including imperfect base fields. Question 11 asks separately for a field classification at each fixed n≥3 and whether the classes vary with n. The construction supplies examples of failure of the universal idempotent property when n=d−1≥3.",
+      "source_statement": "Kaygorodov, Martín González and Viruel, arXiv:2610.22248v1 (15 October 2026), §2.3 Conjecture 1, p. 27. The precise characteristic-two construction is stated in the Problem section of the TrureTuring dossier at 319003fd4fb142c40fd66dcc33ac1295944461b1."
+    },
+    "dependencies": "Survey §1.1 and §2.3 Conjecture 1, §2.1.5 Theorem 18(2), Lyubich–Tsukerman §3.2 (3.1)–(3.2), and the fixed TrureTuring dossier and CharTwoOddExtension declaration. Mathlib supplies trace, finite-dimensional linear algebra and the separable-extension independence result for field squares.",
+    "domains": "A characteristic-two base field, each given finite odd extension of degree greater than one, and its trace-zero K-vector space with the canonical inclusion into L.",
+    "nonvacuity": "The degree-three extension of F₂ gives an instance with a two-dimensional trace kernel. The proof constructs one product for each allowed extension and derives dimension positivity from d>1.",
+    "preparer": "site-publication-5294b76e9c474073012ffb5e58d5688e843e1eda",
+    "reviewer": "site-review-ZtG34mal9gS0V4FRMQr6CAlaOm4SeajPQTxMZTAAvhM",
+    "source_sha256": "aeb2bd15e92b91f0fbc62ed27e53ee0137ee243386a1e972e7ae3414ccfc9a52",
+    "target_digest": "7e0c5dea22e694f00cb8cbce09e13b4d9bcf3dc885fcea2a1d14832d491a0858"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan Kaygorodov",
+      "Cándido Martín González",
+      "Antonio Viruel"
+    ],
+    "locator": "The source is arXiv:2610.22248v1, §2.3, Conjecture 1, p. 27. The definitions are in §1.1, p. 3. The exact trace-kernel formulation is in TrureTuring, Problems/kaygorodov-martin-gonzalez-viruel-2026-char-two-odd-extensions.md, Problem section, at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "path": "README.md",
+    "prior_credit": "Kaygorodov, Martín González and Viruel pose the general existence conjecture and prove the two-dimensional cubic-extension case in Theorem 18(2). Lyubich and Tsukerman give a commutative quotient algebra whose square has no nonzero scalar eigenvectors in §3, equations (3.1)–(3.2). In characteristic two its square is identified with the field square on the trace kernel. TrureTuring constructs the evolution product with a natural basis on the trace kernel and proves perfection, the dimension formula and both square laws for every specified finite odd-degree extension of degree greater than one, including over imperfect base fields.",
+    "revision": "5294b76e9c474073012ffb5e58d5688e843e1eda",
+    "sha256": "aeb2bd15e92b91f0fbc62ed27e53ee0137ee243386a1e972e7ae3414ccfc9a52"
+  },
+  "source_digest": "aeb2bd15e92b91f0fbc62ed27e53ee0137ee243386a1e972e7ae3414ccfc9a52",
+  "sources": {
+    "README.md": {
+      "sha256": "aeb2bd15e92b91f0fbc62ed27e53ee0137ee243386a1e972e7ae3414ccfc9a52"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.Trace.Basic\n\nuniverse u v\n\n/-- A commutative bilinear multiplication is a perfect evolution product if it has a\nnatural basis and the linear span of its pair products is the whole space. -/\ndef KMVCharTwoOddExtension.IsPerfectEvolutionProduct\n    {K : Type u} {V : Type v} [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) : Prop :=\n  ((∀ x y, μ x y = μ y x) ∧\n    ∃ (ι : Type) (b : Module.Basis ι K V), ∀ i j, i ≠ j → μ (b i) (b j) = 0) ∧\n  Submodule.span K {z | ∃ x y, μ x y = z} = ⊤\n\n/-- The trace-kernel construction for the characteristic-two case of Conjecture 1\nin Kaygorodov, Martín González and Viruel, arXiv:2610.22248v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type u) (L : Type v) [Field K] [Field L] [Algebra K L] [CharP K 2]\n    [FiniteDimensional K L],\n    Odd (Module.finrank K L) → 1 < Module.finrank K L →\n      let V := (Algebra.trace K L).ker\n      Module.finrank K V = Module.finrank K L - 1 ∧ 0 < Module.finrank K V ∧\n        ∃ μ : V →ₗ[K] V →ₗ[K] V,\n          KMVCharTwoOddExtension.IsPerfectEvolutionProduct μ ∧\n            (∀ x : V, (μ x x : L) = (x : L) ^ 2) ∧\n            ∀ (a : K) (x : V), μ x x = a • x ↔ x = 0\n",
+    "state": "preparing",
+    "target_digest": "7e0c5dea22e694f00cb8cbce09e13b4d9bcf3dc885fcea2a1d14832d491a0858"
+  },
+  "target_id": "proposition"
+}
