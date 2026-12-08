@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-092748-2456-KMVConjecture1TraceKernelCharTwoOddExtensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $K$ be a field of characteristic two and let $L/K$ be any finite extension of odd degree $d=[L:K]>1$. Set $V=\\ker(\\operatorname{Tr}_{L/K})$ and write $\\iota\\colon V\\hookrightarrow L$ for the inclusion.\n\nShow that $\\dim_K V=d-1>0$ and that there is a $K$-bilinear product $\\mu\\colon V\\times V\\to V$ making $V$ a perfect evolution algebra. This means $\\mu$ is commutative, there is a natural basis $(e_i)$ of $V$ with $\\mu(e_i,e_j)=0$ for $i\\ne j$, and\n$$\n\\operatorname{span}_K\\{\\mu(x,y):x,y\\in V\\}=V.\n$$\nRequire the same product to satisfy\n$$\n\\iota(\\mu(x,x))=\\iota(x)^2\\qquad\\text{for every }x\\in V\n$$\nand\n$$\n\\mu(x,x)=a x\\quad\\Longleftrightarrow\\quad x=0\n\\qquad\\text{for every }a\\in K\\text{ and }x\\in V.\n$$\nThe square on the right of the first identity is computed in $L$. Taking $a=1$ gives zero as the sole idempotent.",
+          "title": "Trace-kernel evolution algebras for odd-degree extensions in characteristic two (Kaygorodov–Martín González–Viruel Conjecture 1)",
+          "value": "A given odd-degree extension determines the carrier and a dimension for an idempotent-free perfect evolution algebra. The trace kernel also rules out every nonzero vector whose square is a base-field scalar multiple of itself."
+        },
+        "zh": {
+          "statement": "设 $K$ 为特征二的域，$L/K$ 为任意有限扩张，其次数 $d=[L:K]>1$ 为奇数。令 $V=\\ker(\\operatorname{Tr}_{L/K})$，记包含映射为 $\\iota\\colon V\\hookrightarrow L$。\n\n证明 $\\dim_K V=d-1>0$，且存在 $K$-双线性乘法 $\\mu\\colon V\\times V\\to V$，使 $V$ 成为完备演化代数。也就是说，$\\mu$ 交换，$V$ 有一组自然基 $(e_i)$，满足 $i\\ne j$ 时 $\\mu(e_i,e_j)=0$，并且\n$$\n\\operatorname{span}_K\\{\\mu(x,y):x,y\\in V\\}=V.\n$$\n要求同一个乘法满足\n$$\n\\iota(\\mu(x,x))=\\iota(x)^2\\qquad\\text{对每个 }x\\in V\n$$\n以及\n$$\n\\mu(x,x)=a x\\quad\\Longleftrightarrow\\quad x=0\n\\qquad\\text{对每个 }a\\in K\\text{ 和 }x\\in V.\n$$\n第一个等式右边的平方在 $L$ 中计算。取 $a=1$ 可知零是唯一的幂等元。",
+          "title": "特征二奇数次扩张迹核上的演化代数（Kaygorodov、Martín González 与 Viruel 猜想 1 的特例）",
+          "value": "给定奇数次扩张后，迹核给出只有零幂等元的完备演化代数的载体与维数。该构造还排除了平方等于自身的某个基域标量倍的所有非零向量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan Kaygorodov",
+          "Cándido Martín González",
+          "Antonio Viruel"
+        ],
+        "locator": "The source is arXiv:2610.22248v1, §2.3, Conjecture 1, p. 27. The definitions are in §1.1, p. 3. The exact trace-kernel formulation is in TrureTuring, Problems/kaygorodov-martin-gonzalez-viruel-2026-char-two-odd-extensions.md, Problem section, at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "path": "README.md",
+        "prior_credit": "Kaygorodov, Martín González and Viruel pose the general existence conjecture and prove the two-dimensional cubic-extension case in Theorem 18(2). Lyubich and Tsukerman give a commutative quotient algebra whose square has no nonzero scalar eigenvectors in §3, equations (3.1)–(3.2). In characteristic two its square is identified with the field square on the trace kernel. TrureTuring constructs the evolution product with a natural basis on the trace kernel and proves perfection, the dimension formula and both square laws for every specified finite odd-degree extension of degree greater than one, including over imperfect base fields.",
+        "revision": "5294b76e9c474073012ffb5e58d5688e843e1eda",
+        "sha256": "aeb2bd15e92b91f0fbc62ed27e53ee0137ee243386a1e972e7ae3414ccfc9a52"
+      },
+      "state": "preparing",
+      "target_digest": "7e0c5dea22e694f00cb8cbce09e13b4d9bcf3dc885fcea2a1d14832d491a0858"
+    }
+  }
 }
